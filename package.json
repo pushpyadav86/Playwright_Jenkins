@@ -12,7 +12,8 @@
     "Webkit_Headless": "cross-env Env_Name=dev npx playwright test --project=webkit --headed=false",
     "Chromez_UI": "cross-env Env_Name=dev npx playwright test --project=chromium --headed --grep @UI",
     "Chromez_Regression": "cross-env Env_Name=dev npx playwright test --project=chromium --headed --grep @Regression",
-    "Chromez_Smoke": "cross-env Env_Name=dev npx playwright test --project=chromium --ui"
+    "Chromez_Smoke": "cross-env Env_Name=dev npx playwright test --project=chromium --ui",
+    "Util_Spec": "cross-env Env_Name=dev npx playwright test tests/temp-test.spec.ts --project=chromium --headed" 
   },
   "keywords": [],
   "author": "",

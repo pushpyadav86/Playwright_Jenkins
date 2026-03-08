@@ -1,7 +1,14 @@
 import {expect, test} from "../fixtures/common-fixtures.ts";
 import testData from "../test_data/loginData.json";
 test.describe('Admin Module Tests', () => {
-    test('TC_04_Verify Admin Page Access', async ({ page, loginPage,dashboardPage, adminPage }) => { 
+
+    test('TC_04_Verify Admin Page Access',{
+        tag: ['@smoke', '@regression'],
+        annotation: {
+            type: 'description',
+            description: 'This test verifies that a user can access the admin page after logging in with valid credentials.'
+        }
+    }, async ({ page, loginPage,dashboardPage, adminPage }) => { 
         await loginPage.goToLoginPage();
         expect(loginPage.page.url()).toContain(testData.TC_04.dashboard);
         await dashboardPage.navigateToAdmin();

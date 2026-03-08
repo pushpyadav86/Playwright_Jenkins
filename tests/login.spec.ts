@@ -1,7 +1,14 @@
 import {expect, test} from "../fixtures/common-fixtures.ts";
 import testData from "../test_data/loginData.json";
 test.describe('Login Tests', () => {
-    test('TC_01_Successful Login', async ({page, loginPage, dashboardPage }) => {  
+    
+    test('TC_01_Successful Login',{
+        tag: ['@smoke', '@regression'],
+        annotation: {
+            type: 'description',
+            description: 'This test verifies that a user can login successfully with valid credentials.'
+        }
+    }, async ({page, loginPage, dashboardPage }) => {  
         await loginPage.goToLoginPage();
         // await loginPage.sucessfulLogin(testData.TC_01.username, testData.TC_01.password);
         // await loginPage.page.waitForURL(`${process.env.url}web/index.php/dashboard/index`);
@@ -11,7 +18,13 @@ test.describe('Login Tests', () => {
         await expect(dashboardPage.dashboardHeader).toBeVisible();
     });
 
-    test('TC_02_Logout Test', async ({ loginPage, dashboardPage }) => {  
+    test('TC_02_Logout Test',{
+        tag: ['@smoke', '@regression'],
+        annotation: {
+            type: 'description',
+            description: 'This test verifies that a user can logout successfully after logging in with valid credentials.'
+        }
+    }, async ({ loginPage, dashboardPage }) => {  
         await loginPage.goToLoginPage();
         // await loginPage.sucessfulLogin(testData.TC_02.username, testData.TC_02.password);
         await expect(dashboardPage.dashboardHeader).toBeVisible();
@@ -22,7 +35,13 @@ test.describe('Login Tests', () => {
         await expect(loginPage.loginButton).toBeVisible();
     });
 
-    test('TC_03_invalid Login Test', async ({ loginPage }) => {  
+    test('TC_03_invalid Login Test',{
+        tag: ['@smoke', '@regression'],
+        annotation: {
+            type: 'description',
+            description: 'This test verifies that a user cannot login with invalid credentials.'
+        }
+    }, async ({ loginPage }) => {  
         // make sure we're on the login page
         await loginPage.goToLoginPage();
 
