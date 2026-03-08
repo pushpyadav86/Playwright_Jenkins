@@ -1,0 +1,31 @@
+{
+  "name": "playwright_01",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "Chrome_Headed": "cross-env Env_Name=dev npx playwright test --project=chromium --headed",
+    "Chrome_Headless": "cross-env Env_Name=dev npx playwright test --project=chromium --headed=false",
+    "Firefox_Headed": "cross-env Env_Name=dev npx playwright test --project=firefox",
+    "Firefox_Headless": "cross-env Env_Name=dev npx playwright test --project=firefox --headed=false",
+    "Webkit_Headed": "cross-env Env_Name=dev npx playwright test tests/temp-test.spec.ts --project=chromium --headed",
+    "Webkit_Headless": "cross-env Env_Name=dev npx playwright test --project=webkit --headed=false",
+    "Chromez_UI": "cross-env Env_Name=dev npx playwright test --project=chromium --headed --grep @UI",
+    "Chromez_Regression": "cross-env Env_Name=dev npx playwright test --project=chromium --headed --grep @Regression",
+    "Chromez_Smoke": "cross-env Env_Name=dev npx playwright test --project=chromium --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^25.3.2",
+    "cross-env": "^10.1.0"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.3.1"
+  }
+}

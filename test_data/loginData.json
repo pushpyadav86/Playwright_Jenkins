@@ -1,0 +1,24 @@
+
+    {
+        "TC_01": {
+            "username": "Admin",
+            "password": "admin123",
+            "dashboard": "dashboard",
+            "title": "OrangeHRM"
+
+        },
+        "TC_02": {
+            "username": "Admin",
+            "password": "admin123",
+            "login": "auth/login"
+        },
+        "TC_03": {
+            "username": "Admin",
+            "wrongPassword": "Admin"
+        },
+        "TC_04": {
+            "dashboard": "dashboard",
+            "userName": "FMLName1"
+        }
+    
+    }
