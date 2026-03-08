@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "Chrome_Headed": "cross-env Env_Name=dev npx playwright test --project=chromium --headed",
-    "Chrome_Headless": "cross-env Env_Name=dev npx playwright test --project=chromium --headed=false",
+    "Chrome_Headless": "cross-env Env_Name=dev npx playwright test --project=chromium",
     "Firefox_Headed": "cross-env Env_Name=dev npx playwright test --project=firefox",
     "Firefox_Headless": "cross-env Env_Name=dev npx playwright test --project=firefox --headed=false",
     "Webkit_Headed": "cross-env Env_Name=dev npx playwright test tests/temp-test.spec.ts --project=chromium --headed",
