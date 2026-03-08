@@ -21,6 +21,6 @@ steps:
 - script: npx playwright install --with-deps
   displayName: 'Install Playwright Browser'
 
-- script: SECRET_KEY=Test123a npm run Chrome_Headless
+- script: SECRET_KEY=$(SECRET_KEY_VAL) npm run Chrome_Headless
   displayName: 'Run Test'
 
