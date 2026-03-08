@@ -1,0 +1,26 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '22.x'
+
+- script: npm ci
+  displayName: 'Install Playwright Dependencies'
+
+- script: npx playwright install --with-deps
+  displayName: 'Install Playwright Browser'
+
+- script: SECRET_KEY=Test123a npm run Chrome_Headless
+  displayName: 'Run Test'
+
