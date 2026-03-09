@@ -9,6 +9,17 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
+parameters:
+  - name: SCRIPT_KEY_VAL
+    displayName: 'Select Script Key'
+    type: string
+    default: 'Chrome_Headless'
+    values:
+      - Chrome_Headless
+      - Firefox_Headed
+      - Chrome_Headed
+      - Chrome_Smoke
+      - Webkit_Headless
 steps:
 - task: NodeTool@0
   inputs:
@@ -21,6 +32,7 @@ steps:
 - script: npx playwright install --with-deps
   displayName: 'Install Playwright Browser'
 
-- script: SECRET_KEY=Test123a npm run Chrome_Headless
+#- script: SECRET_KEY=$(SECRET_KEY_VAL) npm run Chrome_Headless
+- script: SECRET_KEY=$(SECRET_KEY_VAL) npm run ${{parameters.SCRIPT_KEY_VAL}}
   displayName: 'Run Test'
 
