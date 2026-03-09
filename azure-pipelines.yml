@@ -28,6 +28,8 @@ parameters:
       - Chrome_Headed
       - Chrome_Smoke
       - Webkit_Headless
+      - CI_Pipeline
+      
 steps:
 - task: NodeTool@0
   inputs:
