@@ -3,8 +3,16 @@
 # Add steps that build, run tests, deploy, and more:
 # https://aka.ms/yaml
 
-trigger:
-- main
+#trigger:
+#- main
+
+schedules:
+  - cron: "54 2 * * *"
+    displayName: "Daily Nightly Run"
+    branches:
+      include:
+        - main
+    always: true
 
 pool:
   vmImage: ubuntu-latest
@@ -36,3 +44,16 @@ steps:
 - script: SECRET_KEY=$(SECRET_KEY_VAL) npm run ${{parameters.SCRIPT_KEY_VAL}}
   displayName: 'Run Test'
 
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: 'playwright-report'
+    artifact: 'playwright-report'
+    publishLocation: 'pipeline'
+  condition: always()
+
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: 'JUnit'
+    testResultsFiles: '**test-results/junit-report.xml'
+    testRunTitle: 'Playwright Junit Report'
+  condition: always()
