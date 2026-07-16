@@ -9,15 +9,15 @@ type POMFixture = {
 }
 export const test = baseTest.extend<POMFixture>({
     loginPage : async ({ page }, use) => {
-        const login = new loginPage(page);  
-        await use(login);
+        // const login = new loginPage(page);  
+        await use(new loginPage(page));
     },
     dashboardPage : async ({ page }, use) => {
-        const dashboard = new dashboardPage(page);  
-        await use(dashboard);
+        // const dashboard = new dashboardPage(page);  
+        await use(new dashboardPage(page));
     },
     adminPage : async ({ page }, use) => {
-        const admin = new adminPage(page);  
-        await use(admin);
+        // const admin = new adminPage(page);  
+        await use(new adminPage(page));
     }
 })

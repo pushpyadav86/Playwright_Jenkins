@@ -5,6 +5,7 @@ export class adminPage{
     readonly userNameSearchBox : Locator;
     readonly searchButton : Locator;
     readonly tableUsernameCells : Locator;
+
     constructor(page : Page){
         this.page=page;
         this.adminHeader = this.page.getByRole('heading', { name: 'System Users' });    
@@ -13,6 +14,7 @@ export class adminPage{
         this.tableUsernameCells = this.page.locator("[class='oxd-table-row oxd-table-row--with-border']> div:nth-child(2)"); //    div.oxd-table-body > div > div >div
 
     }
+    
     async click_userSearch(){
         await this.userNameSearchBox.click();
     }

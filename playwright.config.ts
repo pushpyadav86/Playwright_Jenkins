@@ -50,17 +50,22 @@ export default defineConfig({
     {
       name: 'chromium',
       dependencies: ['setup'],
-      use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/storageState.json' },
+      use: { ...devices['Desktop Chrome'], 
+        storageState: 'playwright/.auth/storageState.json' },
     },
 
     {
       name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+      dependencies: ['setup'],
+      use: { ...devices['Desktop Firefox'],
+        storageState: 'playwright/.auth/storageState.json' },
     },
 
     {
       name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
+      dependencies: ['setup'],
+      use: { ...devices['Desktop Safari'],
+        storageState: 'playwright/.auth/storageState.json' },
     },
 
     /* Test against mobile viewports. */

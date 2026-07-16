@@ -1,8 +1,3 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
-
 #trigger:
 #- main
 
@@ -17,6 +12,11 @@ schedules:
 pool:
   vmImage: ubuntu-latest
 
+# Run all pipeline steps inside the Playwright Docker container
+container:
+  image: mcr.microsoft.com/playwright:v1.58.2-noble
+  options: --ipc=host
+
 parameters:
   - name: SCRIPT_KEY_VAL
     displayName: 'Select Script Key'
@@ -29,33 +29,34 @@ parameters:
       - Chrome_Smoke
       - Webkit_Headless
       - CI_Pipeline
-      
+
 steps:
-- task: NodeTool@0
-  inputs:
-    versionSource: 'spec'
-    versionSpec: '22.x'
+  - script: |
+      node --version
+      npm --version
+      npx playwright --version
+    displayName: 'Verify Docker Environment'
 
-- script: npm ci
-  displayName: 'Install Playwright Dependencies'
+  - script: npm ci
+    displayName: 'Install Project Dependencies'
 
-- script: npx playwright install --with-deps
-  displayName: 'Install Playwright Browser'
+  - script: |
+      SECRET_KEY="$(SECRET_KEY_VAL)" npm run ${{ parameters.SCRIPT_KEY_VAL }}
+    displayName: 'Run Playwright Tests'
+    env:
+      CI: 'true'
 
-#- script: SECRET_KEY=$(SECRET_KEY_VAL) npm run Chrome_Headless
-- script: SECRET_KEY=$(SECRET_KEY_VAL) npm run ${{parameters.SCRIPT_KEY_VAL}}
-  displayName: 'Run Test'
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: 'playwright-report'
+      artifact: 'playwright-report'
+      publishLocation: 'pipeline'
+    condition: always()
 
-- task: PublishPipelineArtifact@1
-  inputs:
-    targetPath: 'playwright-report'
-    artifact: 'playwright-report'
-    publishLocation: 'pipeline'
-  condition: always()
-
-- task: PublishTestResults@2
-  inputs:
-    testResultsFormat: 'JUnit'
-    testResultsFiles: '**test-results/junit-report.xml'
-    testRunTitle: 'Playwright Junit Report'
-  condition: always()
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '**/test-results/junit-report.xml'
+      testRunTitle: 'Playwright JUnit Report'
+      failTaskOnFailedTests: true
+    condition: always()
