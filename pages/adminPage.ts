@@ -8,7 +8,7 @@ export class adminPage{
 
     constructor(page : Page){
         this.page=page;
-        this.adminHeader = this.page.getByRole('heading', { name: 'System Users' });    
+        this.adminHeader = this.page.locator('div.oxd-topbar-header > div.oxd-topbar-header-title > span');    
         this.userNameSearchBox = this.page.locator("[class='oxd-layout-context'] div [class='oxd-input oxd-input--active']");
         this.searchButton = this.page.getByRole('button', { name: 'Search' });
         this.tableUsernameCells = this.page.locator("[class='oxd-table-row oxd-table-row--with-border']> div:nth-child(2)"); //    div.oxd-table-body > div > div >div
