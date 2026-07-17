@@ -14,7 +14,9 @@
     "Chrome_Regression": "cross-env Env_Name=dev npx playwright test --project=chromium --grep @Regression",
     "Chrome_UI_Mode": "cross-env Env_Name=dev npx playwright test --project=chromium --ui",
     "Util_Spec": "cross-env Env_Name=dev npx playwright test tests/temp-test.spec.ts --project=chromium --headed",
-    "CI_Pipeline": "cross-env Env_Name=dev npx playwright test"
+    "CI_Pipeline": "cross-env Env_Name=dev npx playwright test",
+    "test:smoke": "cross-env Env_Name=$TEST_ENV npx playwright test --grep @Smoke",
+    "test:regression": "cross-env Env_Name=$TEST_ENV npx playwright test --grep @Regression"
   },
   "keywords": [],
   "author": "",
