@@ -1,10 +1,5 @@
 pipeline {
-    agent {
-        dockerfile {
-            filename 'Dockerfile'
-            args '--network=host --shm-size=1g'
-        }
-    }
+    agent any
 
     parameters {
         choice(
@@ -17,9 +12,8 @@ pipeline {
             choices: ['@Smoke', '@Regression', 'ALL'],
             description: 'Select the test tag to run by default. Choose ALL to run the full suite.'
         )
-        choice(
+        string(
             name: 'ENV_NAME',
-            choices: ['dev', 'qa', 'prod'],
             defaultValue: 'dev',
             description: 'Environment name used by the Playwright config'
         )
@@ -47,10 +41,9 @@ pipeline {
             }
         }
 
-        stage('Install Dependencies') {
+        stage('Build Docker Image') {
             steps {
-                sh 'npm install --no-audit --no-fund'
-                sh 'npx playwright install chromium'
+                sh "docker build -t playwright-jenkins:${env.BUILD_NUMBER} ."
             }
         }
 
@@ -64,7 +57,7 @@ pipeline {
                         testArgs.add("--grep=${params.TEST_TAG}")
                     }
 
-                    def command = "Env_Name=${params.ENV_NAME} npx playwright test ${testArgs.join(' ')}"
+                    def command = "docker run --rm --network=host --shm-size=1g -v \"$WORKSPACE:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:${env.BUILD_NUMBER} sh -c \"npx playwright test ${testArgs.join(' ')}\""
                     echo "Running command: ${command}"
 
                     catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
