@@ -1,19 +1,85 @@
-<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="13.046872">
-<testsuite name="setup_login.ts" timestamp="2026-07-17T15:50:55.172Z" hostname="setup" tests="1" failures="0" skipped="0" time="4.313" errors="0">
-<testcase name="TC_01_Successful Login" classname="setup_login.ts" time="4.313">
+<testsuites id="" name="" tests="6" failures="1" skipped="5" errors="0" time="3.8826959999999997">
+<testsuite name="setup_login.ts" timestamp="2026-07-17T17:54:22.168Z" hostname="setup" tests="1" failures="1" skipped="0" time="0.737" errors="0">
+<testcase name="TC_01_Successful Login" classname="setup_login.ts" time="0.737">
+<failure message="setup_login.ts:3:5 TC_01_Successful Login" type="FAILURE">
+<![CDATA[  [setup] › setup_login.ts:3:5 › TC_01_Successful Login ────────────────────────────────────────────
+
+    Error: SECRET_KEY is not defined in environment variables.
+
+       at ..\utils\CommonUtils.ts:13
+
+      11 |             this.secretKey = process.env.SECRET_KEY;
+      12 |         } else {
+    > 13 |             throw new Error("SECRET_KEY is not defined in environment variables.");
+         |                   ^
+      14 |         }
+      15 |     }
+      16 |
+        at commonUtils (C:\Users\pushp\VSCODE\Playwright_TS_Framework - Copy\utils\CommonUtils.ts:13:19)
+        at Object.commonUtils (C:\Users\pushp\VSCODE\Playwright_TS_Framework - Copy\fixtures\common-fixtures.ts:11:19)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\test-results\setup_login.ts-TC-01-Successful-Login-setup\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\test-results\setup_login.ts-TC-01-Successful-Login-setup\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
 <system-out>
-<![CDATA[Decrypted Data: Admin
-Decrypted Data: admin123
+<![CDATA[
+[[ATTACHMENT|setup_login.ts-TC-01-Successful-Login-setup\test-failed-1.png]]
+
+[[ATTACHMENT|setup_login.ts-TC-01-Successful-Login-setup\video.webm]]
 ]]>
 </system-out>
 </testcase>
 </testsuite>
-<testsuite name="login.spec.ts" timestamp="2026-07-17T15:50:55.172Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.496" errors="0">
-<testcase name="Login Tests › TC_01_Successful Login" classname="login.spec.ts" time="4.496">
+<testsuite name="admin.spec.ts" timestamp="2026-07-17T17:54:22.168Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="Admin Module Tests › TC_04_Verify Admin Page Access" classname="admin.spec.ts" time="0">
+<properties>
+<property name="description" value="This test verifies that a user can access the admin page after logging in with valid credentials.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="login.spec.ts" timestamp="2026-07-17T17:54:22.168Z" hostname="chromium" tests="3" failures="0" skipped="3" time="0" errors="0">
+<testcase name="Login Tests › TC_01_Successful Login" classname="login.spec.ts" time="0">
 <properties>
 <property name="description" value="This test verifies that a user can login successfully with valid credentials.">
 </property>
 </properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Login Tests › TC_02_Logout Test" classname="login.spec.ts" time="0">
+<properties>
+<property name="description" value="This test verifies that a user can logout successfully after logging in with valid credentials.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="Login Tests › TC_03_invalid Login Test" classname="login.spec.ts" time="0">
+<properties>
+<property name="description" value="This test verifies that a user cannot login with invalid credentials.">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+</testsuite>
+<testsuite name="temp-test.spec.ts" timestamp="2026-07-17T17:54:22.168Z" hostname="chromium" tests="1" failures="0" skipped="1" time="0" errors="0">
+<testcase name="TC_05_Validate Encrypted Password" classname="temp-test.spec.ts" time="0">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
 </testcase>
 </testsuite>
 </testsuites>
