@@ -1,0 +1,19 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="13.046872">
+<testsuite name="setup_login.ts" timestamp="2026-07-17T15:50:55.172Z" hostname="setup" tests="1" failures="0" skipped="0" time="4.313" errors="0">
+<testcase name="TC_01_Successful Login" classname="setup_login.ts" time="4.313">
+<system-out>
+<![CDATA[Decrypted Data: Admin
+Decrypted Data: admin123
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="login.spec.ts" timestamp="2026-07-17T15:50:55.172Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.496" errors="0">
+<testcase name="Login Tests › TC_01_Successful Login" classname="login.spec.ts" time="4.496">
+<properties>
+<property name="description" value="This test verifies that a user can login successfully with valid credentials.">
+</property>
+</properties>
+</testcase>
+</testsuite>
+</testsuites>
