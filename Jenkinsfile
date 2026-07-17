@@ -7,10 +7,10 @@ pipeline {
             choices: ['chromium', 'firefox', 'webkit'],
             description: 'Select the Playwright browser project to run'
         )
-        string(
-            name: 'TEST_FILTER',
-            defaultValue: '',
-            description: 'Optional grep filter, for example @Smoke or @Regression'
+        choice(
+            name: 'TEST_TAG',
+            choices: ['@Smoke', '@Regression', 'ALL'],
+            description: 'Select the test tag to run by default. Choose ALL to run the full suite.'
         )
         choice(
             name: 'ENV_NAME',
@@ -55,8 +55,8 @@ pipeline {
                     def testArgs = []
                     testArgs.add("--project=${params.BROWSER}")
 
-                    if (params.TEST_FILTER?.trim()) {
-                        testArgs.add("--grep=${params.TEST_FILTER}")
+                    if (params.TEST_TAG != 'ALL') {
+                        testArgs.add("--grep=${params.TEST_TAG}")
                     }
 
                     def command = "Env_Name=${params.ENV_NAME} npx playwright test ${testArgs.join(' ')}"
