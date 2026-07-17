@@ -44,10 +44,21 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 script {
+                    def dockerAvailable = false
                     if (isUnix()) {
-                        sh "docker build -t playwright-jenkins:${env.BUILD_NUMBER} ."
+                        dockerAvailable = sh(script: 'docker --version', returnStatus: true) == 0
                     } else {
-                        bat "docker build -t playwright-jenkins:%BUILD_NUMBER% ."
+                        dockerAvailable = bat(script: 'docker --version', returnStatus: true) == 0
+                    }
+
+                    if (dockerAvailable) {
+                        if (isUnix()) {
+                            sh "docker build -t playwright-jenkins:${env.BUILD_NUMBER} ."
+                        } else {
+                            bat "docker build -t playwright-jenkins:%BUILD_NUMBER% ."
+                        }
+                    } else {
+                        echo 'Docker is not available on this Jenkins agent. Skipping Docker build.'
                     }
                 }
             }
@@ -63,20 +74,42 @@ pipeline {
                         testArgs.add("--grep=${params.TEST_TAG}")
                     }
 
-                    def dockerWorkspace = env.WORKSPACE.replace('\\', '/')
-                    def command = ""
-
+                    def dockerAvailable = false
                     if (isUnix()) {
-                        command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:${env.BUILD_NUMBER} sh -c \"npx playwright test ${testArgs.join(' ')}\""
-                        echo "Running command: ${command}"
-                        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                            sh command
+                        dockerAvailable = sh(script: 'docker --version', returnStatus: true) == 0
+                    } else {
+                        dockerAvailable = bat(script: 'docker --version', returnStatus: true) == 0
+                    }
+
+                    if (dockerAvailable) {
+                        def dockerWorkspace = env.WORKSPACE.replace('\\', '/')
+                        def command = ""
+
+                        if (isUnix()) {
+                            command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:${env.BUILD_NUMBER} sh -c \"npx playwright test ${testArgs.join(' ')}\""
+                            echo "Running command: ${command}"
+                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                sh command
+                            }
+                        } else {
+                            command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:%BUILD_NUMBER% sh -c \"npx playwright test ${testArgs.join(' ')}\""
+                            echo "Running command: ${command}"
+                            catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                                bat command
+                            }
                         }
                     } else {
-                        command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:%BUILD_NUMBER% sh -c \"npx playwright test ${testArgs.join(' ')}\""
-                        echo "Running command: ${command}"
-                        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                            bat command
+                        echo 'Docker is not available on this Jenkins agent. Running tests locally.'
+                        withEnv(["CI=true", "SECRET_KEY=${env.SECRET_KEY}", "Env_Name=${params.ENV_NAME}"]) {
+                            if (isUnix()) {
+                                sh 'npm install --no-audit --no-fund'
+                                sh 'npx playwright install chromium'
+                                sh "npx playwright test ${testArgs.join(' ')}"
+                            } else {
+                                bat 'npm install --no-audit --no-fund'
+                                bat 'npx playwright install chromium'
+                                bat "npx playwright test ${testArgs.join(' ')}"
+                            }
                         }
                     }
                 }
