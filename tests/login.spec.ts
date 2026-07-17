@@ -2,7 +2,7 @@ import {expect, test} from "../fixtures/common-fixtures.ts";
 import testData from "../test_data/loginData.json";
 test.describe('Login Tests', () => {
     test.use({ storageState: '' });
-    test.only('TC_01_Successful Login',{
+    test('TC_01_Successful Login',{
         tag: ['@smoke', '@regression'],
         annotation: {
             type: 'description',
