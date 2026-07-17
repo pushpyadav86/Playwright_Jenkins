@@ -43,7 +43,13 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh "docker build -t playwright-jenkins:${env.BUILD_NUMBER} ."
+                script {
+                    if (isUnix()) {
+                        sh "docker build -t playwright-jenkins:${env.BUILD_NUMBER} ."
+                    } else {
+                        bat "docker build -t playwright-jenkins:%BUILD_NUMBER% ."
+                    }
+                }
             }
         }
 
@@ -57,11 +63,21 @@ pipeline {
                         testArgs.add("--grep=${params.TEST_TAG}")
                     }
 
-                    def command = "docker run --rm --network=host --shm-size=1g -v \"$WORKSPACE:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:${env.BUILD_NUMBER} sh -c \"npx playwright test ${testArgs.join(' ')}\""
-                    echo "Running command: ${command}"
+                    def dockerWorkspace = env.WORKSPACE.replace('\\', '/')
+                    def command = ""
 
-                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
-                        sh command
+                    if (isUnix()) {
+                        command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:${env.BUILD_NUMBER} sh -c \"npx playwright test ${testArgs.join(' ')}\""
+                        echo "Running command: ${command}"
+                        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                            sh command
+                        }
+                    } else {
+                        command = "docker run --rm --network=host --shm-size=1g -v \"${dockerWorkspace}:/workspace\" -w /workspace -e CI=true -e SECRET_KEY=${env.SECRET_KEY} -e Env_Name=${params.ENV_NAME} playwright-jenkins:%BUILD_NUMBER% sh -c \"npx playwright test ${testArgs.join(' ')}\""
+                        echo "Running command: ${command}"
+                        catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                            bat command
+                        }
                     }
                 }
             }
@@ -82,15 +98,27 @@ pipeline {
         }
 
         success {
-            mail to: 'pushpqa1@gmail.com',
-                subject: "Jenkins Playwright Build SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: "The Playwright pipeline completed successfully.\nBuild URL: ${env.BUILD_URL}"
+            script {
+                try {
+                    mail to: 'pushpqa1@gmail.com',
+                        subject: "Jenkins Playwright Build SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                        body: "The Playwright pipeline completed successfully.\nBuild URL: ${env.BUILD_URL}"
+                } catch (Exception e) {
+                    echo "Email notification skipped: ${e.getMessage()}"
+                }
+            }
         }
 
         failure {
-            mail to: 'pushpqa1@gmail.com',
-                subject: "Jenkins Playwright Build FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: "The Playwright pipeline failed.\nPlease review the report and logs.\nBuild URL: ${env.BUILD_URL}"
+            script {
+                try {
+                    mail to: 'pushpqa1@gmail.com',
+                        subject: "Jenkins Playwright Build FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                        body: "The Playwright pipeline failed.\nPlease review the report and logs.\nBuild URL: ${env.BUILD_URL}"
+                } catch (Exception e) {
+                    echo "Email notification skipped: ${e.getMessage()}"
+                }
+            }
         }
     }
 }
