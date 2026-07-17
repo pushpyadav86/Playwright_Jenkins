@@ -1,5 +1,10 @@
 pipeline {
-    agent any
+    agent {
+        dockerfile {
+            filename 'Dockerfile'
+            args '--network=host --shm-size=1g'
+        }
+    }
 
     parameters {
         choice(
